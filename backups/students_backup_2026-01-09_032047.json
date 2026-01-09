@@ -1,0 +1,56 @@
+[
+    {
+        "id": "1",
+        "first_name": "Alice",
+        "last_name": "Anderson",
+        "email": "alice@example.com",
+        "date_of_birth": "2000-01-10",
+        "created_at": "2026-01-08 23:03:28",
+        "student_code": null
+    },
+    {
+        "id": "2",
+        "first_name": "Bob",
+        "last_name": "Brown",
+        "email": "bob@example.com",
+        "date_of_birth": "1999-05-22",
+        "created_at": "2026-01-08 23:03:28",
+        "student_code": null
+    },
+    {
+        "id": "3",
+        "first_name": "Carol",
+        "last_name": "Clark",
+        "email": "carol@example.com",
+        "date_of_birth": "2001-09-15",
+        "created_at": "2026-01-08 23:03:28",
+        "student_code": null
+    },
+    {
+        "id": "4",
+        "first_name": "rowell",
+        "last_name": "tan",
+        "email": "email@email.com",
+        "date_of_birth": "2025-12-31",
+        "created_at": "2026-01-08 23:03:39",
+        "student_code": null
+    },
+    {
+        "id": "8",
+        "first_name": "arfaf",
+        "last_name": "adasd",
+        "email": "afasfa@gmail.com",
+        "date_of_birth": "2026-01-08",
+        "created_at": "2026-01-08 23:50:03",
+        "student_code": null
+    },
+    {
+        "id": "13",
+        "first_name": "tester",
+        "last_name": "one",
+        "email": "one@email.com",
+        "date_of_birth": "2025-12-31",
+        "created_at": "2026-01-09 10:17:29",
+        "student_code": "0414-26-0001"
+    }
+]

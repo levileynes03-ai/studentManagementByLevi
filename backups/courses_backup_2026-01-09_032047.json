@@ -1,0 +1,22 @@
+[
+    {
+        "id": "1",
+        "course_name": "Introduction to Databases",
+        "course_code": "DB101"
+    },
+    {
+        "id": "2",
+        "course_name": "Web Development Basics",
+        "course_code": "WEB100"
+    },
+    {
+        "id": "3",
+        "course_name": "Data Structures",
+        "course_code": "CS201"
+    },
+    {
+        "id": "4",
+        "course_name": "dwsadafd",
+        "course_code": "ADAS"
+    }
+]

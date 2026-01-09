@@ -1,0 +1,50 @@
+[
+    {
+        "id": "1",
+        "enrollment_id": "1",
+        "grade": "A",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "2",
+        "enrollment_id": "2",
+        "grade": "B+",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "3",
+        "enrollment_id": "3",
+        "grade": "A-",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "4",
+        "enrollment_id": "4",
+        "grade": "A",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "5",
+        "enrollment_id": "1",
+        "grade": "A",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "6",
+        "enrollment_id": "2",
+        "grade": "B+",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "7",
+        "enrollment_id": "3",
+        "grade": "A-",
+        "graded_date": "2026-01-08"
+    },
+    {
+        "id": "8",
+        "enrollment_id": "4",
+        "grade": "A",
+        "graded_date": "2026-01-08"
+    }
+]

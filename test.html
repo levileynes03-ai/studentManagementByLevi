@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Feature Test - Student Database</title>
+    <style>
+        body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+        .test { background: white; padding: 15px; margin: 10px 0; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; border: none; border-radius: 4px; font-weight: bold; }
+        .success { background: #28a745; color: white; }
+        .danger { background: #dc3545; color: white; }
+        .info { background: #007bff; color: white; }
+        .result { margin-top: 10px; padding: 10px; background: #f8f9fa; border-left: 3px solid #007bff; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Feature Test Page</h1>
+    
+    <div class="test">
+        <h2>1. Database Connection</h2>
+        <button class="info" onclick="testConnection()">Test Connection</button>
+        <div id="connectionResult" class="result"></div>
+    </div>
+
+    <div class="test">
+        <h2>2. Seed Data</h2>
+        <button class="success" onclick="seedData()">Seed Sample Data</button>
+        <div id="seedResult" class="result"></div>
+    </div>
+
+    <div class="test">
+        <h2>3. Backup Data</h2>
+        <button class="success" onclick="window.location.href='backup.php'">Download Backup</button>
+        <div id="backupResult" class="result">Click to download SQL backup file</div>
+    </div>
+
+    <div class="test">
+        <h2>4. Clear All Data (with auto-backup)</h2>
+        <button class="danger" onclick="clearData()">Clear Data</button>
+        <div id="clearResult" class="result"></div>
+    </div>
+
+    <div class="test">
+        <h2>5. Restore Data</h2>
+        <input type="file" id="restoreFile" accept=".sql">
+        <button class="info" onclick="restoreData()">Restore from File</button>
+        <div id="restoreResult" class="result"></div>
+    </div>
+
+    <div class="test">
+        <h2>6. View Data</h2>
+        <button class="info" onclick="window.location.href='index.html'">Open Main App</button>
+    </div>
+
+    <script>
+        async function testConnection() {
+            const result = document.getElementById('connectionResult');
+            result.textContent = 'Testing...';
+            try {
+                const res = await fetch('status.php');
+                const data = await res.json();
+                result.innerHTML = `<strong>Status:</strong> ${data.db ? '✅ Connected' : '❌ Not Connected'}<br><strong>Time:</strong> ${data.time}`;
+            } catch (err) {
+                result.innerHTML = `❌ Error: ${err.message}`;
+            }
+        }
+
+        async function seedData() {
+            const result = document.getElementById('seedResult');
+            result.textContent = 'Seeding...';
+            try {
+                const res = await fetch('seed.php');
+                const text = await res.text();
+                result.innerHTML = `✅ ${text}`;
+            } catch (err) {
+                result.innerHTML = `❌ Error: ${err.message}`;
+            }
+        }
+
+        async function clearData() {
+            if (!confirm('⚠️ This will delete all data! An automatic backup will be created. Continue?')) return;
+            const result = document.getElementById('clearResult');
+            result.textContent = 'Clearing...';
+            try {
+                const res = await fetch('clear.php', { method: 'POST' });
+                const data = await res.json();
+                result.innerHTML = `<strong>${data.success ? '✅' : '❌'} ${data.message}</strong><br>Cleared: ${data.cleared.join(', ')}`;
+            } catch (err) {
+                result.innerHTML = `❌ Error: ${err.message}`;
+            }
+        }
+
+        async function restoreData() {
+            const fileInput = document.getElementById('restoreFile');
+            const result = document.getElementById('restoreResult');
+            
+            if (!fileInput.files.length) {
+                result.innerHTML = '⚠️ Please select a backup file first';
+                return;
+            }
+            
+            if (!confirm('⚠️ This will replace all current data. Continue?')) return;
+            
+            result.textContent = 'Restoring...';
+            const formData = new FormData();
+            formData.append('backup_file', fileInput.files[0]);
+            
+            try {
+                const res = await fetch('restore.php', {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                result.innerHTML = `<strong>${data.success ? '✅' : '❌'} ${data.message}</strong>`;
+                if (data.success) fileInput.value = '';
+            } catch (err) {
+                result.innerHTML = `❌ Error: ${err.message}`;
+            }
+        }
+
+        // Test connection on page load
+        window.addEventListener('load', testConnection);
+    </script>
+</body>
+</html>
